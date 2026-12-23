@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import abdulWahabSaleem from '@/assets/images/leader-abdul-wahab-saleem.jpg';
+import ihsaanNewman from '@/assets/images/leader-ihsaan-newman.jpg';
+import ghiathHritani from '@/assets/images/leader-ghiath-hritani.jpg';
+import ahmedBawazir from '@/assets/images/leader-ahmed-bawazir.jpg';
+
+// A leader without a photo shows their initials instead.
+const leaders = [
+  {
+    role: "President / Lead",
+    name: "Sh. Dr. Abdul Wahab Saleem",
+    titleAr: "أبو الأيتام",
+    title: "Abū al-Aytām",
+    meaning: "Father of the Orphans",
+    photo: abdulWahabSaleem,
+    initials: "AS",
+  },
+  {
+    role: "Operator for Fundraising (Business Development)",
+    name: "Sh. Ihsaan Newman",
+    titleAr: "كافل الأيتام",
+    title: "Kāfil al-Aytām",
+    meaning: "Sponsor of the Orphans",
+    photo: ihsaanNewman,
+    initials: "IN",
+  },
+  {
+    role: "National Director",
+    name: "Ghiath Hritani",
+    titleAr: "خادم الأيتام",
+    title: "Khādim al-Aytām",
+    meaning: "Servant of the Orphans",
+    photo: ghiathHritani,
+    initials: "GH",
+  },
+  {
+    role: "Accountability & Media",
+    name: "Ahmed Bawazir",
+    titleAr: "لسان الأيتام",
+    title: "Lisān al-Aytām",
+    meaning: "Voice of the Orphans",
+    photo: ahmedBawazir,
+    initials: "AB",
+  },
+];
+---
+
+<section id="about" class="relative py-28 md:py-36 bg-white overflow-hidden">
+  <div class="relative z-10 max-w-6xl mx-auto px-6">
+    <!-- Section label -->
+    <div class="animate-in-element flex justify-center mb-8">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0d47a1]/8 border border-[#0d47a1]/15 text-[#0d47a1] text-xs font-[Montserrat] font-semibold tracking-widest uppercase">
+        About Us
+      </span>
+    </div>
+
+    <!-- Headline -->
+    <div class="animate-in-element text-center mb-16">
+      <h2 class="font-[Montserrat] font-semibold text-[#263238] leading-[1.05] tracking-[-0.02em]" style="font-size: clamp(2.8rem, 6vw, 4.5rem)">
+        Our Leadership
+      </h2>
+    </div>
+
+    <!-- Leaders -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {leaders.map((leader, i) => (
+        <article class="animate-in-element group h-full w-full max-w-sm mx-auto sm:max-w-none" style={`transition-delay: ${100 + i * 100}ms`}>
+          <div class="h-full flex flex-col rounded-2xl bg-[#f7f8fa] border border-[#e8ecf0] overflow-hidden group-hover:border-[#0d47a1]/25 group-hover:-translate-y-1 group-hover:shadow-[0_8px_32px_rgba(13,71,161,0.08)] transition-all duration-300">
+            <!-- Portrait -->
+            <div class="relative aspect-[4/5] overflow-hidden">
+              {leader.photo ? (
+                <Image
+                  src={leader.photo}
+                  alt={leader.name}
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 384px"
+                  class="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                  format="webp"
+                />
+              ) : (
+                <div
+                  class="absolute inset-0 flex items-center justify-center text-white text-5xl font-[Montserrat] font-bold tracking-wide"
+                  style="background: linear-gradient(135deg, #1C6F9E, #0d47a1)"
+                  aria-hidden="true"
+                >
+                  {leader.initials}
+                </div>
+              )}
+            </div>
+
+            <!-- Name, role and title -->
+            <div class="flex-1 flex flex-col p-6 text-center">
+              <h3 class="text-lg font-[Montserrat] font-bold text-[#263238] leading-snug">{leader.name}</h3>
+              <p class="mt-1.5 text-[11px] font-[Montserrat] font-semibold tracking-widest uppercase text-[#263238]/70 leading-relaxed">{leader.role}</p>
+              <div class="mt-auto pt-5">
+                <div class="pt-5 border-t border-[#263238]/10">
+                  <p class="leader-title-ar text-3xl text-[#0d47a1] leading-tight" lang="ar" dir="rtl">{leader.titleAr}</p>
+                  <p class="mt-2 text-sm font-[Inter] text-[#263238]/90"><em>{leader.title}</em> · {leader.meaning}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .leader-title-ar {
+    font-family: "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif;
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('is-visible');
+    }),
+    { threshold: 0.1, rootMargin: '-60px' }
+  );
+  document.querySelectorAll('#about .animate-in-element').forEach(el => observer.observe(el));
+</script>
